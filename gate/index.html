@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Chiku ki key</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#e4587b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{--wall:#ff9e6b;--floor:#2a2560;--ink:#3b1030;--sun:#ffd23f;--navy:#2b4590;--skin:#eeb58c}
+*{box-sizing:border-box}
+html,body{height:100%;overscroll-behavior:none}@supports(height:100dvh){body{height:100dvh}}body{position:relative;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body{margin:0;background:var(--wall);color:var(--ink);font:500 18px/1.3 "Baloo 2",system-ui,sans-serif;overflow:hidden;color-scheme:light;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+#room{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#room text{font-family:"Baloo 2",sans-serif;font-weight:800}
+[hidden]{display:none!important}
+button{font:700 18px/1.2 "Baloo 2",sans-serif;color:var(--ink);background:var(--sun);border:0;border-radius:99px;min-height:50px;padding:10px 24px;cursor:pointer;box-shadow:0 4px 0 #c78d12}
+button.alt{background:#fff;box-shadow:0 4px 0 #e3b3bf}
+button:active{transform:translateY(3px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#mute{position:absolute;top:14px;right:12px;z-index:9;width:46px;height:46px;min-height:0;padding:0;background:#fff;box-shadow:none;display:grid;place-items:center}
+#mute.off .on{display:none}#mute:not(.off) .x{display:none}
+#say{position:absolute;z-index:4;width:max-content;max-width:min(286px,calc(100vw - 86px));background:#fff;border:3.5px solid var(--ink);border-radius:26px;padding:12px 20px 11px;text-align:center;font-weight:700;font-size:21px;line-height:1.18;text-wrap:balance;animation:pop .25s cubic-bezier(.2,1.6,.4,1)}
+#say.big{font-size:34px;line-height:1.02;font-weight:800;color:#c92a55}
+#say::after,#say::before{content:"";position:absolute;left:var(--tail,50%);border:solid transparent;translate:-50% 0}
+#say::before{top:100%;border-width:17px 13px 0;border-top-color:var(--ink)}
+#say::after{top:calc(100% - 1px);border-width:12px 9px 0;border-top-color:#fff}
+#say i{font-style:normal;visibility:hidden}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+#hint{position:absolute;z-index:3;left:0;right:0;bottom:16px;text-align:center;color:#fff;font-weight:700;pointer-events:none;animation:blink 1s ease-in-out infinite alternate}
+@keyframes blink{from{opacity:.55}}
+#top{position:absolute;z-index:3;inset:16px 66px auto;text-align:center;font-weight:800;font-size:clamp(26px,4.2vh,38px);line-height:1.05;margin:0;text-wrap:balance;pointer-events:none}
+#pick{position:absolute;z-index:6;left:12px;right:12px;bottom:20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#cover{position:absolute;inset:0;z-index:8;background:#e4587b;display:grid;place-content:center;justify-items:center;gap:26px;padding:20px;transition:opacity .5s;text-align:center}
+#cover.gone{opacity:0;pointer-events:none}
+#cover button{all:unset;cursor:pointer;width:min(310px,80vw);animation:wig 1.5s ease-in-out infinite}
+#cover button:focus-visible{outline:3px solid #fff;outline-offset:8px;border-radius:8px}
+#cover svg{display:block;width:100%;overflow:visible}
+#cover p{margin:0;color:#fff;font-weight:700;font-size:20px}
+@keyframes wig{0%,60%,100%{transform:rotate(-2deg)}70%{transform:rotate(-6deg) scale(1.04)}85%{transform:rotate(4deg) scale(1.04)}}
+.who{transition:transform .42s cubic-bezier(.4,0,.3,1)}
+.arm{transition:transform .14s}
+.bob{animation:bob 1s ease-in-out infinite alternate}.run .bob{animation-duration:.13s}
+#her .bob{animation-delay:-.6s}
+@keyframes bob{from{transform:scaleY(.985)}to{transform:scaleY(1.015) translateY(-2px)}}
+.hd{transition:transform .3s}
+.lid{animation:lid 3.7s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes lid{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.shake{animation:shake .09s linear infinite alternate}
+@keyframes shake{from{transform:translateX(-1.5px)}to{transform:translateX(1.5px)}}
+.quake{animation:quake .11s linear 9 alternate}
+@keyframes quake{from{transform:translate(-5px,3px)}to{transform:translate(5px,-3px)}}
+.puff{animation:puff .9s ease-out infinite}
+@keyframes puff{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-16px)}}
+.throb{animation:throb .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes throb{to{transform:scale(1.25)}}
+.bug{cursor:pointer;transition:transform .9s cubic-bezier(.2,.6,.5,1),opacity .3s .6s}
+.bug>g{animation:jit .2s linear infinite alternate}
+@keyframes jit{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.mess{transition:transform .7s cubic-bezier(.3,-.4,.7,1),opacity .15s .6s}
+#boom{pointer-events:none}#boom.go{animation:boom .6s both}
+@keyframes boom{0%{opacity:0;scale:.3}25%{opacity:1;scale:1.15}75%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+#shine,#hugArm,#hearts{opacity:0}#shine{transition:opacity 1s}.clean #shine{opacity:1}
+.hug #hugArm,.hug #hearts{opacity:1}
+.hug #pair{animation:squish .7s ease-in-out infinite alternate;transform-origin:200px 650px}
+@keyframes squish{to{transform:scale(1.025,.975)}}
+.heart{animation:rise 2.4s ease-out infinite}
+@keyframes rise{0%{transform:translateY(0) scale(.2);opacity:0}20%{opacity:1}100%{transform:translateY(-190px) scale(1.2);opacity:0}}
+.tw{animation:tw 1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes tw{from{transform:scale(.5)}to{transform:scale(1.1)}}
+.prop{display:none}[data-p=slip] .slip,[data-p=both] .slip,[data-p=both] .slip2,[data-p=broom] .broom{display:inline}
+#ring{opacity:0;pointer-events:none}.give #ring{opacity:1}.give #her{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.bob,.lid,.shake,.quake,.puff,.throb,.bug>g,.tw,#cover button,#say,#hint,.hug #pair{animation:none}}
+.party{--wall:#ffb52e}body{transition:background-color .8s}
+.dance .who,.dance .arm,.dance .hd{transition:none}.dance .bob{animation:none}
+#dupatta,#rays,#confetti{opacity:0;transition:opacity .8s}.dance #dupatta,.dance #rays,.dance #confetti{opacity:1}
+#rays g{animation:spin 24s linear infinite;transform-origin:200px 430px}@keyframes spin{to{transform:rotate(360deg)}}
+.fall{animation:fall 5s linear infinite}@keyframes fall{from{transform:translateY(-140px) rotate(0)}to{transform:translateY(900px) rotate(500deg)}}
+#pick button.low{background:#ffffffd9;box-shadow:none;font-size:16px;min-height:44px;padding:8px 18px}
+@media(prefers-reduced-motion:reduce){#rays g,.fall{animation:none}}
+.cloud{cursor:pointer;transition:transform .8s cubic-bezier(.5,-.2,.4,1)}
+#leafL,#leafR{transition:transform 1.1s cubic-bezier(.4,0,.3,1)}
+.open #leafL{transform:translateX(222px) scaleX(.16) translateX(-222px)}.open #leafR{transform:translateX(378px) scaleX(.16) translateX(-378px)}
+#lock{transition:transform .6s,opacity .3s .3s}.open #lock{transform:translateY(120px) rotate(50deg);opacity:0}
+#glow{opacity:0;transition:opacity 1s}.open #glow{opacity:1}
+#key{transition:transform .7s cubic-bezier(.3,.6,.4,1)}#boss>.bug{cursor:default}
+#works{opacity:0}.ny #works{opacity:1}.fw{animation:fw 1.7s ease-out infinite}
+@keyframes fw{0%{transform:scale(.05);opacity:1}60%{opacity:1}100%{transform:scale(1.25);opacity:0}}
+.hug #pair{transform-origin:145px 670px}
+#dusk{opacity:0;transition:opacity 1.2s}.night #dusk{opacity:.86}#top{transition:color 1s}body.dark #top{color:#fff}
+#note{position:absolute;z-index:6;left:20px;right:20px;top:23%;margin:auto;width:fit-content;background:#fff;border-radius:16px;padding:8px 16px;font-weight:700;text-align:center;user-select:text;-webkit-user-select:text}
+#pick button.num{font-size:44px;min-width:96px;min-height:84px}
+@media(prefers-reduced-motion:reduce){.fw{animation:none;opacity:.8}}
+</style></head><body>
+<h1 id="top"></h1>
+<button id="mute" aria-label="Mute sound"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16.5 9q2 3 0 6M19 6.500q4 5.500 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+<div id="say" aria-live="polite" hidden></div><div id="hint" hidden>Tap to continue</div><div id="pick" hidden></div><div id="note" hidden></div>
+<div id="cover"><button id="open" aria-label="Open the envelope for Chiku"><svg viewBox="0 0 300 200"><rect y="10" width="300" height="194" rx="12" fill="#b9355a"/><rect width="300" height="194" rx="12" fill="#fffaf0"/><path d="M6 188L126 92h48L294 188" fill="none" stroke="#f0cfc4" stroke-width="4"/><path d="M4 8Q6 2 14 2H286q8 0 10 6L150 122z" fill="#ffe0d6" stroke="#f0cfc4" stroke-width="4" stroke-linejoin="round"/><path d="M150 140q-54-34-24-54 16-6 24 10 8-16 24-10 30 20-24 54z" fill="#e23d62"/><text x="150" y="176" text-anchor="middle" style="font:800 28px 'Baloo 2',sans-serif" fill="#3b1030">For Chiku</text></svg></button><p>Tap to open</p></div>
+
+<svg id="room" viewBox="0 0 400 720">
+<g id="world">
+ <!-- Chennai -->
+ <circle cx="318" cy="128" r="44" fill="#ffd23f"/><path d="M-3000 215H3400V400H-3000z" fill="#2f9fb8"/><path d="M270 232h96M286 246h64M298 260h40" stroke="#ffe08a" stroke-width="5" stroke-linecap="round"/>
+ <path d="M-3000 278Q200 250 3400 278V400H-3000z" fill="#ffdd9c"/>
+ <path d="M22 312Q34 220 16 128" fill="none" stroke="#8a5320" stroke-width="13" stroke-linecap="round"/><path d="M16 128q-40-30-74 6 40-10 74-6zM16 128q-26-44-66-36 40 8 66 36zM16 128q4-46 46-52-32 18-46 52zM16 128q36-30 68 4-36-10-68-4zM16 128q24 8 34 44-24-20-34-44z" fill="#2f8f5b"/><circle cx="11" cy="134" r="7" fill="#6b3d17"/><circle cx="24" cy="137" r="7" fill="#6b3d17"/>
+ <g transform="translate(352 296)"><path d="M0 26V-14" stroke="#7b4a22" stroke-width="6"/><rect x="-42" y="-34" width="84" height="28" rx="5" fill="#fffaf0" stroke="#3b1030" stroke-width="3"/><text y="-13" text-anchor="middle" font-size="18" fill="#3b1030">Chennai</text></g>
+ <path id="dusk" d="M-3000 -3000H3400V345H-3000z" fill="#2a2560"/>
+ <!-- her side -->
+ <path d="M-3000 345H3400V3000H-3000z" fill="#453b91"/><g fill="#fff"><circle cx="150" cy="392" r="2"/><circle cx="210" cy="420" r="2.500"/><circle cx="352" cy="388" r="2"/><circle cx="120" cy="450" r="2"/><circle cx="300" cy="372" r="2"/></g>
+ <path d="M-3000 470H-90V640H-3000zM-80 400H76V640H-80z" fill="#2b2566"/><rect x="-60" y="420" width="13" height="16" fill="#ffd97a"/><rect x="-60" y="450" width="13" height="16" fill="#ffd97a"/><rect x="-60" y="480" width="13" height="16" fill="#ffd97a"/><rect x="-60" y="510" width="13" height="16" fill="#ffd97a"/><rect x="-60" y="540" width="13" height="16" fill="#ffd97a"/><rect x="-60" y="570" width="13" height="16" fill="#ffd97a"/><rect x="-32" y="420" width="13" height="16" fill="#ffd97a"/><rect x="-32" y="450" width="13" height="16" fill="#ffd97a"/><rect x="-32" y="480" width="13" height="16" fill="#ffd97a"/><rect x="-32" y="510" width="13" height="16" fill="#ffd97a"/><rect x="-32" y="540" width="13" height="16" fill="#ffd97a"/><rect x="-32" y="570" width="13" height="16" fill="#ffd97a"/><rect x="-4" y="420" width="13" height="16" fill="#3d3580"/><rect x="-4" y="450" width="13" height="16" fill="#3d3580"/><rect x="-4" y="480" width="13" height="16" fill="#3d3580"/><rect x="-4" y="510" width="13" height="16" fill="#3d3580"/><rect x="-4" y="540" width="13" height="16" fill="#3d3580"/><rect x="-4" y="570" width="13" height="16" fill="#3d3580"/><rect x="24" y="420" width="13" height="16" fill="#3d3580"/><rect x="24" y="450" width="13" height="16" fill="#3d3580"/><rect x="24" y="480" width="13" height="16" fill="#3d3580"/><rect x="24" y="510" width="13" height="16" fill="#3d3580"/><rect x="24" y="540" width="13" height="16" fill="#3d3580"/><rect x="24" y="570" width="13" height="16" fill="#3d3580"/><rect x="52" y="420" width="13" height="16" fill="#3d3580"/><rect x="52" y="450" width="13" height="16" fill="#3d3580"/><rect x="52" y="480" width="13" height="16" fill="#3d3580"/><rect x="52" y="510" width="13" height="16" fill="#3d3580"/><rect x="52" y="540" width="13" height="16" fill="#3d3580"/><rect x="52" y="570" width="13" height="16" fill="#3d3580"/><path d="M400 440H3400V640H400z" fill="#2b2566"/>
+ <path d="M-3000 632H3400V3000H-3000z" fill="#5c4f93"/><path d="M-3000 632H3400v10H-3000z" fill="#8375bd"/>
+ <g id="glow"><path d="M222 505H378V655H222z" fill="#ffd97a"/><path d="M222 655H378L440 720H160z" fill="#ffd97a" opacity=".45"/></g>
+ <g id="leafL" stroke="#120f2e" stroke-width="6" fill="none"><path d="M224 520H299V655H224zM224 560h75"/><path d="M236 520V655" /><path d="M250 520V655" /><path d="M264 520V655" /><path d="M278 520V655" /><path d="M292 520V655" /></g><g id="leafR" stroke="#120f2e" stroke-width="6" fill="none"><path d="M301 520H376V655H301zM301 560h75"/><path d="M308 520V655" /><path d="M322 520V655" /><path d="M336 520V655" /><path d="M350 520V655" /><path d="M364 520V655" /></g>
+ <path d="M204 492h24v168h-24zM372 492h24v168h-24z" fill="#e4587b" stroke="#3b1030" stroke-width="3.500"/><path d="M199 482h34v13h-34zM367 482h34v13h-34z" fill="#fffaf0" stroke="#3b1030" stroke-width="3.500"/><circle cx="216" cy="472" r="9" fill="#ffd23f" stroke="#3b1030" stroke-width="3"/><circle cx="384" cy="472" r="9" fill="#ffd23f" stroke="#3b1030" stroke-width="3"/>
+ <path d="M216 500q84 44 168 0" fill="none" stroke="#ffb52e" stroke-width="9" stroke-dasharray="1 10" stroke-linecap="round"/>
+ <g id="lock"><path d="M290 586v-11q0-10 10-10t10 10v11" fill="none" stroke="#d8d4e6" stroke-width="5"/><rect x="283" y="584" width="34" height="28" rx="6" fill="#ffd23f" stroke="#3b1030" stroke-width="3"/><path d="M292 594h.1M308 594h.1" stroke="#3b1030" stroke-width="5" stroke-linecap="round"/><path d="M295 605q5-5 10 0" fill="none" stroke="#3b1030" stroke-width="2.500"/></g>
+ <path id="split" d="M-3000 345H3400" stroke="#fff" stroke-width="9"/>
+ <g id="works"></g><g id="boss"></g><g id="bugs"></g>
+ <g id="bhaiya" class="who"></g>
+ <g id="pair"><g id="him" class="who"></g><g id="her" class="who"></g>
+ <g id="hugArm" transform="translate(190 670) scale(.826) translate(-256 -650)" stroke-linecap="round" fill="none"><path d="M176 570Q222 594 268 576" stroke="#3b1030" stroke-width="27"/><path d="M176 570Q222 594 260 580" stroke="#fffaf0" stroke-width="20"/><circle cx="273" cy="574" r="12" fill="var(--skin)" stroke="#3b1030" stroke-width="3.500"/></g></g>
+ <g id="hearts" transform="translate(-50 70)"></g><g id="key" style="opacity:0"></g><g id="clouds"></g>
+ <g id="boomAt"><g id="boom" opacity="0"><path d="M0-46l14 20 26-14-4 27 34 5-28 16 14 24-31-7-12 24-15-23-27 13 3-27-36-6 30-14-14-25 30 9z" fill="var(--sun)" stroke="var(--ink)" stroke-width="3" transform="scale(1.35)"/><text id="word" y="11" text-anchor="middle" fill="#c92a55" font-size="27"></text></g></g>
+</g></svg>
+<audio id="dance" src="../dance.mp3" preload="auto"></audio>
+<script>
+{
+const SONG='../song.mp3', VOICE={};
+
+const $=i=>document.getElementById(i), wait=ms=>new Promise(r=>setTimeout(r,ms)), S=.95;
+const room=$('room');
+
+// ---------- sound
+const load=src=>{const a=new Audio(src);a.preload='auto';a.ok=true;a.onerror=()=>a.ok=false;return a};
+const song=load(SONG);song.loop=true;song.volume=.55;
+const dance=$('dance');
+const voices=Object.fromEntries(Object.entries(VOICE).map(([k,v])=>[k,load(v)]));
+let ac,out,tune,muted=false,talking;
+function note(f,t,d=.5,type='triangle',v=.09){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d)}
+function standIn(){if(tune)return;const m=[523,0,659,784,0,659,587,0,494,0,587,698,0,587,523,0],b=[262,220,196,262];let i=0;
+ tune=setInterval(()=>{if(document.hidden)return;if(m[i%16])note(m[i%16],ac.currentTime,.7);if(i%4==0)note(b[i/4%4],ac.currentTime,1.2,'sine');i++},270)}
+function music(){try{ac=ac||new AudioContext();if(!out){out=ac.createGain();out.connect(ac.destination);out.gain.value=muted?0:1}ac.resume()}catch{return}
+ song.play().catch(standIn)}
+const quiet=()=>{clearInterval(tune);tune=null;song.pause()};
+function slide(a,b,d,v=.18,type='square'){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d+.03);o.connect(g).connect(out);o.start(t);o.stop(t+d+.04)}
+const PITCH={him:210,her:430,bhaiya:150,key:640,boss:85};
+function speak(who,v){if(talking){talking.pause();talking=null}
+ const a=voices[v];if(a&&a.ok){a.muted=muted;a.currentTime=0;song.volume=.2;a.onended=()=>song.volume=.55;talking=a;a.play().catch(()=>{});return true}
+ song.volume=.55;return false}
+$('mute').onclick=()=>{muted=!muted;song.muted=dance.muted=muted;if(talking)talking.muted=muted;if(out)out.gain.value=muted?0:1;$('mute').classList.toggle('off',muted);$('mute').setAttribute('aria-label',muted?'Turn sound on':'Mute sound')};
+
+// ---------- the two of you
+const K='stroke="#3b1030" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round"', D='#3b1030';
+const two=f=>f(-1)+f(1);
+const EYES={
+ open:()=>two(s=>`<g class="lid"><ellipse cx="${s*22}" cy="-128" rx="9.500" ry="12.500" fill="${D}"/><circle cx="${s*22+3}" cy="-133" r="4" fill="#fff"/><circle cx="${s*22-3}" cy="-122" r="2" fill="#fff"/></g>`),
+ wide:()=>two(s=>`<circle cx="${s*22}" cy="-129" r="13" fill="#fff" stroke="${D}" stroke-width="3"/><circle cx="${s*22}" cy="-128" r="4" fill="${D}"/>`),
+ happy:()=>two(s=>`<path d="M${s*22-10}-124q10-14 20 0" fill="none" ${K} style="stroke-width:4.500"/>`),
+ shut:()=>two(s=>`<path d="M${s*22-10}-131q10 11 20 0" fill="none" ${K} style="stroke-width:4.500"/>`),
+ side:()=>two(s=>`<path d="M${s*22-11}-131h22q0 15-11 15t-11-15z" fill="#fff"/><path d="M${s*22-9}-130h12q0 11-6 11t-6-11z" fill="${D}"/><path d="M${s*22-12}-131h24" ${K} style="stroke-width:4.500"/>`),
+ spark:()=>two(s=>`<circle cx="${s*22}" cy="-128" r="13" fill="${D}"/><circle cx="${s*22+4}" cy="-133" r="5.500" fill="#fff"/><circle cx="${s*22-5}" cy="-122" r="3.500" fill="#fff"/>`)};
+const BROW={none:'',angry:two(s=>`<path d="M${s*35}-152L${s*13}-143" ${K} style="stroke-width:5"/>`),sorry:two(s=>`<path d="M${s*34}-144L${s*15}-151" ${K} style="stroke-width:4.500"/>`)};
+const mouth=c=>({pout:`<path d="M-8-99q8-9 16 0" fill="none" ${K} style="stroke:${c}"/>`,smile:`<path d="M-9-104q9 10 18 0" fill="none" ${K} style="stroke:${c}"/>`,tiny:`<path d="M-7-101q3.500-5 7 0t7 0" fill="none" ${K} style="stroke:${c}"/>`,
+ yell:`<path d="M-14-107Q0-114 14-107 13-90 0-90T-14-107z" fill="#a51f43" ${K}/><path d="M-7-94q7-5 14 0-7 5-14 0z" fill="#ff8fa3"/>`,grin:`<path d="M-13-106h26q-2 14-13 14t-13-14z" fill="#fff" ${K}/>`});
+// name: [eyes, brows, mouth, extra, head turn]
+const FACE={sad:['open','sorry','tiny','sweat',4],beg:['spark','sorry','pout','sweat',5],smile:['open','none','smile','',0],brave:['open','angry','grin','',0],shock:['wide','sorry','yell','sweat',0],love:['happy','none','smile','blush',0],
+ sleep:['shut','none','smile','',0],angry:['shut','angry','pout','steam',9],peek:['side','angry','pout','',-4],soft:['open','none','tiny','blush',-5],scared:['wide','sorry','yell','',-3],joy:['happy','none','grin','blush',0],glare:['open','angry','pout','steam',-4]};
+const EXTRA={'':'',sweat:`<path class="puff" d="M47-160q-9 13 0 16 9-3 0-16z" fill="#5cc4f2" stroke="#fff" stroke-width="2"/>`,blush:'',
+ steam:`<g class="throb"><path d="M34-176q8 2 8-7M50-183q0 8 8 8M58-167q-8 0-8 7M42-160q0-8-8-8" fill="none" stroke="#d4183f" stroke-width="5" stroke-linecap="round"/></g><g class="puff" fill="#fff"><circle cx="-62" cy="-158" r="7"/><circle cx="-70" cy="-167" r="5"/></g>`};
+const legs=(c,sock,shoe)=>two(s=>`<g class="lg"><path d="M${s*13}-34V-8" stroke="${D}" stroke-width="23"/><path d="M${s*13}-34V-8" stroke="${c}" stroke-width="16"/><path d="M${s*13-13} 0q-1-14 13-14t13 14z" fill="${shoe}" ${K}/></g>`);
+const boots=two(s=>`<g class="lg"><path d="M${s*13}-46V-20" stroke="${D}" stroke-width="21"/><path d="M${s*13}-46V-20" stroke="#f3c19c" stroke-width="14"/><path d="M${s*13-10}-27h20V-13q${s>0?5:0} 3 ${s>0?5:0} 13H${s*13-(s>0?10:15)}q0-10 ${s>0?0:5}-13z" fill="#1a1720" ${K}/><path d="M${s*13-6}-21h12M${s*13-4}-15h8" stroke="#8a8398" stroke-width="2.500" stroke-linecap="round"/></g>`);
+const arm=(id,c,props='')=>`<g class="arm" id="${id}">${props}<path d="M0 0V31" stroke="${D}" stroke-width="22" stroke-linecap="round"/><circle cy="41" r="9.500" fill="var(--skin)" ${K}/><path d="M0 0V31" stroke="${c}" stroke-width="15" stroke-linecap="round"/></g>`;
+const slipper=c=>`<path d="M-13 44q-3 44 6 57 9 9 17-1 8-26 2-56-12-13-25 0z" fill="${c}" ${K}/><path d="M-10 78L0 60l11 18" fill="none" stroke="var(--sun)" stroke-width="7" stroke-linecap="round"/>`;
+const broom=`<path d="M0 10V84" stroke="${D}" stroke-width="12" stroke-linecap="round"/><path d="M0 10V84" stroke="#b06d2c" stroke-width="6"/><path d="M-9 80H9l16 34h-50z" fill="var(--sun)" ${K}/><path d="M-7 96l-5 15M0 96v15M7 96l5 15" stroke="#c78d12" stroke-width="3"/>`;
+$('him').innerHTML=`<g transform="scale(${S})"><ellipse rx="42" ry="8" fill="${D}" opacity=".25"/><g class="bob"><g class="bd">${legs('#3a3348','#fff','#fffaf0')}
+ ${arm('hl','#fffaf0',`<g class="prop slip2">${slipper('#ff8fa3')}</g>`)}
+ <path d="M-29-88q29-10 58 0l5 56q-34 9-68 0z" fill="var(--navy)" ${K}/><path d="M-10-92h20l-3 62h-14z" fill="#2a2433"/><path d="M-33-37q33 9 66 0v7q-33 9-66 0z" fill="#fff"/><path d="M-33-34q33 9 66 0" fill="none" stroke="#e23d62" stroke-width="2.500"/><path d="M21-54q-12-8-5-12 3-1 5 2 2-3 5-2 7 4-5 12z" fill="#e23d62" stroke="#fff" stroke-width="1.500"/>
+ ${arm('hr','#fffaf0',`<g class="prop slip">${slipper('#39a9dc')}</g><g class="prop broom">${broom}</g>`)}</g>
+ <g class="hd"><circle cx="-56" cy="-124" r="10" fill="var(--skin)" ${K}/><circle cx="56" cy="-124" r="10" fill="var(--skin)" ${K}/>
+ <ellipse cy="-138" rx="56" ry="51" fill="var(--skin)" ${K}/>
+ <path d="M-55-134q4 12 14 16 8 7 20 3 10-6 21-5 11-1 21 5 12 4 20-3 10-4 14-16 4 48-55 48t-55-48z" fill="#4a3030" ${K}/>
+ <ellipse cx="-38" cy="-113" rx="8" ry="5" fill="#f58b86" opacity=".75"/><ellipse cx="38" cy="-113" rx="8" ry="5" fill="#f58b86" opacity=".75"/>
+ <g class="fc"></g>
+ <path d="M-58-130q-14-26 0-42-2-20 18-24 10-17 30-10 16-12 32 2 20-1 24 18 18 12 8 34 0 14-6 22-6-12-6-24-10 2-18-8-6 10-20 6-8 8-20 2-8 8-20 4-14 0-14 20z" fill="#2a1d28" ${K}/><path d="M-30-186q12-12 24-6M10-190q12-4 18 6" fill="none" stroke="#6a5068" stroke-width="4" stroke-linecap="round"/>
+ <g class="prop slip"><path d="M-57-160q57-16 114 0v11q-57-15-114 0z" fill="#e23d62" ${K}/><path d="M55-155q16-14 28-4-12 2-14 7 10 4 10 14-16-4-24-17z" fill="#e23d62" ${K}/></g>
+ <g class="prop broom"><path d="M-60-152q0-52 60-54 60 2 60 54-60-20-120 0z" fill="var(--sun)" ${K}/><path d="M-28-176h.1M0-190h.1M28-176h.1M-4-170h.1" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g><g class="ex"></g>
+ </g></g></g>`;
+$('her').innerHTML=`<g transform="scale(${S*.96})"><ellipse rx="42" ry="8" fill="${D}" opacity=".25"/><g id="ring"><ellipse class="throb" cy="-100" rx="82" ry="118" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="16 12"/></g><g class="bob"><g class="hd"><path d="M-60-140q-6 60-16 84 20 14 38 4h76q18 10 38-4-10-24-16-84-2-52-60-52t-60 52z" fill="#3a2230" ${K}/></g>
+ <g class="bd">${boots}${arm('gl','#46404f')}
+ <path d="M-20-90h40l19 45q-39 12-78 0z" fill="#26222e" ${K}/><path d="M-11-89q11 13 22 0" fill="#f3c19c" ${K}/><path d="M-24-67q24 7 48 0" fill="none" stroke="#5b5468" stroke-width="5"/><rect x="-5" y="-69" width="10" height="9" rx="2" fill="none" stroke="#e9e4ee" stroke-width="2.500"/><path d="M-13-57l-5 13M13-57l5 13M0-56v16" stroke="#5b5468" stroke-width="2.500" stroke-linecap="round"/><path id="dupatta" d="M-22-90L-8-91 42-40 32-29z" fill="#e23d62" ${K}/>${arm('gr','#46404f')}</g>
+ <g class="hd"><ellipse cy="-138" rx="54" ry="50" fill="#f3c19c" ${K}/>
+ <ellipse class="ck" cx="-37" cy="-112" rx="10" ry="6" fill="#f5727f" opacity=".7"/><ellipse class="ck" cx="37" cy="-112" rx="10" ry="6" fill="#f5727f" opacity=".7"/>
+ <g class="fc"></g>
+ <path d="M-56-126q-10-66 56-68 66 2 56 68-8-10-10-24-24 0-34-20-14 22-58 20-2 14-10 24z" fill="#3a2230" ${K}/><path d="M-32-176q12-10 26-10" fill="none" stroke="#7d5468" stroke-width="4" stroke-linecap="round"/>
+ <g class="ex"></g>
+ </g></g></g>`;
+$('bhaiya').innerHTML=`<g transform="scale(${S*.98})"><ellipse rx="42" ry="8" fill="${D}" opacity=".25"/><g class="bob"><g class="bd">${legs('#8f7440','#8f7440','#2a2433')}${arm('bl','#c9a45c')}
+ <path d="M-30-88q30-10 60 0l5 56q-35 9-70 0z" fill="#c9a45c" ${K}/><path d="M-34-46q34 9 68 0" fill="none" stroke="#4a3030" stroke-width="7"/><rect x="-6" y="-47" width="12" height="10" rx="2" fill="var(--sun)"/><path d="M0-88v36" stroke="#8f7440" stroke-width="2.500"/><rect x="10" y="-76" width="15" height="10" rx="2" fill="#fff" stroke="${D}" stroke-width="2"/><path d="M-16-88q4 22 12 26" fill="none" stroke="#fff" stroke-width="2.500"/><circle cx="-4" cy="-60" r="4.500" fill="#e23d62" stroke="${D}" stroke-width="2"/>${arm('br','#c9a45c')}</g>
+ <g class="hd"><circle cx="-55" cy="-124" r="10" fill="#c98a5b" ${K}/><circle cx="55" cy="-124" r="10" fill="#c98a5b" ${K}/><ellipse cy="-136" rx="55" ry="49" fill="#c98a5b" ${K}/><g class="fc"></g>
+ <path d="M0-113q-10-8-22-2-10 5-16-4 0 16 16 17 14 0 22-7 8 7 22 7 16-1 16-17-6 9-16 4-12-6-22 2z" fill="#3a2a2a" ${K}/>
+ <path d="M-57-150q-6-44 57-46 63 2 57 46-57-18-114 0z" fill="#a8843f" ${K}/><path d="M-57-152q57-20 114 0v9q-57-19-114 0z" fill="#4a3030" ${K}/><path d="M-44-146q44 -8 88 0-6 14-44 12-38 2-44-12z" fill="#2a2433" ${K}/><circle cy="-172" r="8" fill="var(--sun)" ${K}/><g class="ex"></g></g></g></g>`;
+$('key').innerHTML=`<g><path d="M-7-6h14V54H26V70H7v8h12v14H-7z" fill="var(--sun)" ${K}/><circle cy="-30" r="33" fill="var(--sun)" ${K}/><circle cy="-30" r="24" fill="#fff3bf" ${K}/><path d="M-9-35h.1M9-35h.1" stroke="${D}" stroke-width="8" stroke-linecap="round"/><path d="M-7-24q7 9 14 0z" fill="#a51f43" stroke="${D}" stroke-width="2.500" stroke-linejoin="round"/><circle cx="-15" cy="-25" r="4" fill="#ff9aa8"/><circle cx="15" cy="-25" r="4" fill="#ff9aa8"/></g>`;
+const pos={him:[120,325],her:[105,670],bhaiya:[300,670],key:[262,200],boss:[300,240]};
+const at=(w,x,y)=>{pos[w]=[x,y];$(w).style.transform=`translate(${x}px,${y}px)`};
+const look=(w,f)=>{const [e,b,m,x,dx]=FACE[f];$(w).querySelector('.fc').innerHTML=`<g transform="translate(${dx} 0)">${EYES[e]()}${BROW[b]}${w=='him'?`<g fill="#ffffff30" stroke="#1c1822" stroke-width="4"><rect x="-41" y="-145" width="36" height="31" rx="11"/><rect x="5" y="-145" width="36" height="31" rx="11"/><path d="M-5-132q5-4 10 0" fill="none"/></g>`:''}${mouth(w=='him'?'#ffd9c7':D)[m]}</g>`;$(w).querySelector('.ex').innerHTML=EXTRA[x];
+ $(w).querySelector('.bob').classList.toggle('shk',f=='scared')};
+const tilt=(w,d)=>$(w).querySelectorAll('.hd').forEach(h=>h.style.transform=`rotate(${d}deg)`);
+$('bhaiya').querySelectorAll('.hd').forEach(h=>h.style.transformOrigin='0 -90px');$('him').querySelectorAll('.hd').forEach(h=>h.style.transformOrigin='0 -90px');$('her').querySelectorAll('.hd').forEach(h=>h.style.transformOrigin='0 -90px');
+const arms=(w,l,r)=>{const [a,b]={him:['hl','hr'],her:['gl','gr'],bhaiya:['bl','br']}[w];$(a).style.transform=`translate(-27px,-79px) rotate(${l}deg)`;$(b).style.transform=`translate(27px,-79px) rotate(${r}deg)`};
+const flip=(w,d)=>$(w).querySelector('.bd').setAttribute('transform',`scale(${d} 1)`);
+const front=w=>$('pair').insertBefore($(w),$('hugArm'));
+const hold=p=>$('him').dataset.p=p;
+
+// ---------- bugs and mess
+const eyes=(y)=>[-1,1].map(s=>`<circle cx="${s*7}" cy="${y}" r="6.500" fill="#fff" stroke="${D}" stroke-width="2"/><circle cx="${s*7+1}" cy="${y+1}" r="2.800" fill="${D}"/>`).join('');
+const roach=`<path d="M-12-6l-14-8M-13 4h-16M-11 13l-14 9M12-6l14-8M13 4h16M11 13l14 9M-4-24q-6-18-18-18M4-24q6-18 18-18" ${K} fill="none"/><ellipse cy="4" rx="16" ry="23" fill="#b05a28" ${K}/><path d="M0-10V25" stroke="${D}" stroke-width="2.500"/><ellipse cy="-17" rx="14" ry="11" fill="#7d3a1c" ${K}/>${eyes(-20)}<path d="M-4-10q4 4 8 0" fill="none" stroke="#fff" stroke-width="2"/>`;
+const lizard=`<path d="M0 18q-4 24 12 30t10 20" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M0 18q-4 24 12 30t10 20" stroke="#83c352" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-8-8l-17-9-3-8M8-8l17-9 3-8M-7 14l-17 8-2 9M7 14l17 8 2 9" stroke="${D}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cy="4" rx="13" ry="24" fill="#83c352" ${K}/><ellipse cy="-25" rx="17" ry="14" fill="#83c352" ${K}/><path d="M-6-19q6 6 12 0" stroke="${D}" stroke-width="2.500" fill="none"/><path d="M0-16v7l3 4" stroke="#e23d62" stroke-width="3" fill="none"/>${eyes(-31)}`;
+const king=roach+`<path d="M-13-28l-3-17 9 7 7-11 7 11 9-7-3 17z" fill="var(--sun)" ${K}/><path d="M-12-29l9 4M12-29l-9 4" ${K}/>`;
+const put=(host,list,cls)=>{host.innerHTML=list.map(([x,y,s],i)=>`<g class="${cls}" data-i="${i}" style="transform:translate(${x}px,${y}px) rotate(${(i*47)%50-25}deg)"><circle r="36" fill="transparent"/><g>${s}</g></g>`).join('');return [...host.children]};
+$('hearts').innerHTML=[120,160,200,240,285].map((x,i)=>`<g transform="translate(${x} ${450-i%2*20})"><path class="heart" style="animation-delay:${i*.45}s" d="M0 14q-34-22-15-34 10-4 15 7 5-11 15-7 19 12-15 34z" fill="#e23d62" stroke="#fff" stroke-width="3"/></g>`).join('');
+function boom(x,y,w){$('boomAt').setAttribute('transform',`translate(${Math.max(85,Math.min(315,x))} ${y-35})`);$('word').textContent=w;const b=$('boom');b.classList.remove('go');b.getBoundingClientRect();b.classList.add('go');slide(320,50,.13)}
+function quake(){const w=$('world');w.classList.remove('quake');w.getBoundingClientRect();w.classList.add('quake');slide(70,38,.9,.3,'sawtooth')}
+
+// ---------- talking. Tap once to finish a line, again for the next.
+let tap=null,run=0;
+document.addEventListener('click',e=>{if(!e.target.closest('button')&&tap)tap()});
+document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&!e.target.closest('button')&&tap){e.preventDefault();tap()}});
+function place(who){const b=$('say'),m=room.getScreenCTM(),[x,y]=pos[who],head=who=='key'?80:who=='boss'?90:203;
+ const px=x*m.a+m.e,py=(y-head)*m.d+m.f,w=b.offsetWidth,t=Math.max(12,py-b.offsetHeight-14),l=Math.max(12,Math.min(innerWidth-w-(t<64?66:12),px-w/2));
+ b.style.left=l+'px';b.style.top=t+'px';b.style.setProperty('--tail',Math.max(34,Math.min(w-34,px-l))+'px')}
+let last;addEventListener('resize',()=>last&&!$('say').hidden&&place(last));
+function show(who,text,{big,voice}={}){const b=$('say');b.hidden=true;b.className=big?'big':'';b.textContent='';const on=document.createElement('span'),off=document.createElement('i');off.textContent=text;b.append(on,off);b.getBoundingClientRect();b.hidden=false;last=who;place(who);
+ const real=speak(who,voice);let n=0,t=setInterval(()=>{n++;on.textContent=text.slice(0,n);off.textContent=text.slice(n);if(!real&&ac&&n%3==1&&/\w/.test(text[n-1]))note((PITCH[who])*(1+Math.random()*.35),ac.currentTime,.09,who=='boss'?'sawtooth':'square',.045);if(n>=text.length)clearInterval(t)},32);
+ return{done:()=>n>=text.length,finish(){clearInterval(t);n=text.length;on.textContent=text;off.textContent=''}}}
+const hush=()=>{$('say').hidden=true;$('hint').hidden=true};
+const line=(who,text,o)=>new Promise(r=>{const s=show(who,text,o);$('hint').hidden=false;tap=()=>{if(!s.done())return s.finish();tap=null;hush();r()}});
+let onPick=null;
+const pick=(...opts)=>new Promise(r=>{$('pick').innerHTML='';opts.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;if(i)b.className='alt';b.onclick=()=>{$('pick').hidden=true;if(onPick){onPick();onPick=null}r(i)};$('pick').append(b)});$('pick').hidden=false});
+
+// ---------- props
+const burst=(x,y,c,d,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="fw" style="animation-delay:${d}s">${Array.from({length:12},(_,i)=>`<path d="M0-16V-46" stroke="${c}" stroke-width="7" stroke-linecap="round" transform="rotate(${i*30})"/><circle cy="-58" r="4" fill="#fff" transform="rotate(${i*30+15})"/>`).join('')}</g></g>`;
+$('works').innerHTML=[[60,285,'#fff',0,.9],[205,300,'#ff8fa3',.6,.9],[345,285,'#ffd23f',1.1,.8],[60,415,'#ffd23f',.3,1],[185,400,'#ff8fa3',.9,1.1],[330,415,'#5cc4f2',1.4,1]].map(a=>burst(...a)).join('');
+const WORRY=[[48,440,'Key?',222,118],[196,428,'Gate?',330,150],[34,545,'Late?',226,205],[196,540,'12 baje?',322,238]];
+const cloud=(t)=>`<path d="M-44 16q-16-2-14-18 2-14 18-13 4-19 24-17 10-11 25-3 17-5 21 13 18 0 18 17-1 18-20 21z" fill="#6f6a8c" ${K}/><text y="6" text-anchor="middle" font-size="19" fill="#fff">${t}</text>`;
+const key=(x,y,rot=0,k=.9,o=1)=>{pos.key=[x,y];$('key').style.transform=`translate(${x}px,${y}px) rotate(${rot}deg) scale(${k})`;$('key').style.opacity=o};
+const MSG='Bhaiya, main aaj late aaungi. Mere wapas aane tak please gate khula rakhna. Thank you, Happy New Year!';
+async function copy(b){let ok=false;try{await navigator.clipboard.writeText(MSG);ok=true}catch{}b.textContent=ok?'Copied':'Hold the text to copy'}
+
+// ---------- the skit
+async function swing(x,y,w){const d=x<240?-1:1;$('him').classList.add('run');flip('him',d);arms('him',30,-160);at('him',x-d*95,y+30);await wait(430);arms('him',30,-45);await wait(110);boom(x,y,w);await wait(330);$('him').classList.remove('run');arms('him',30,-140)}
+let round=0;
+function stage(){round++;room.setAttribute('class','');document.body.classList.remove('dark');$('top').textContent='';$('boss').innerHTML='';$('clouds').innerHTML='';hush();$('pick').hidden=$('note').hidden=true;hold('');front('her');$('split').style.opacity=1;
+ for(const w of ['him','her','bhaiya']){flip(w,1);tilt(w,0);$(w).style.transition=''}
+ at('him',120,325);at('her',105,670);at('bhaiya',560,670);arms('him',12,-12);arms('her',150,-150);arms('bhaiya',14,-14);look('him','sad');look('her','scared');look('bhaiya','smile');key(120,285,0,.05,0)}
+
+async function skit(){
+ stage();await wait(500);
+ await line('him','Chiku... mujhe kuch batana hai.');
+ key(262,200,12);slide(500,1300,.25,.12,'triangle');await wait(750);
+ await line('key','Vanakkam, Chennai!');
+ look('him','shock');await line('him','Gate ki KEY?! Tu yahan kaise?');
+ await line('key','Tumhari pocket mein aayi hu, hero.');
+ look('him','sad');tilt('him',5);await line('him','...matlab galti meri hai.');
+ await line('her','Aaj New Year hai! Aur mere paas gate ki key hi nahi hai!');
+ look('her','angry');arms('her',20,-20);await line('her','Raat ko andar kaise jaungi?!');
+ look('him','beg');await line('him','Sorry bolta hu',{big:1});
+ look('her','peek');await line('her','Toh bol na.');
+ await line('him','Key main le aaya. Pocket check karna mera kaam tha.');
+ await line('him','New Year ki raat maine tumhe tension de di.');
+ await line('him','Tumhara stress hona banta hai.');
+
+ // she hands him every worry
+ look('her','sad');$('clouds').innerHTML=WORRY.map(([x,y,t])=>`<g class="cloud" style="transform:translate(${x}px,${y}px)"><circle r="40" fill="transparent"/><g class="shake">${cloud(t)}</g></g>`).join('');key(262,200,12,.05,0);
+ $('top').textContent='Tap her tension. I will take it.';
+ const cs=[...$('clouds').children],left=new Set(cs),q=[];cs.forEach(c=>c.onclick=()=>{if(left.has(c)&&!q.includes(c))q.push(c)});
+ for(let n=0;left.size;n++){for(let t=0;t<(n?25:45)&&!q.length;t++)await wait(100);const c=q.shift()||[...left][0],w=WORRY[cs.indexOf(c)];left.delete(c);c.style.transform=`translate(${w[3]}px,${w[4]}px)`;slide(300+n*90,700+n*90,.25,.1,'triangle');await wait(650);look('him',n<2?'sad':'shock');if(n==1)look('her','peek');if(n==3)look('her','soft')}
+ $('top').textContent='';await line('him','Ye saari tension ab meri. Tum mat lo.');
+ cs.forEach((c,i)=>{c.style.transform=`translate(${WORRY[i][3]+320}px,${WORRY[i][4]-60}px)`});
+ await line('her','Par key toh Chennai mein hai!');
+ $('clouds').innerHTML='';look('him','brave');key(205,250,-20,.8);arms('him',12,-140);await line('him','Ruko! Abhi bhejta hu!');
+
+ // delivery attempts
+ await pick('Throw the key!');
+ arms('him',12,-40);slide(400,1600,.5,.12,'triangle');key(330,60,500,.7);await wait(700);slide(1600,300,.4,.12,'triangle');key(120,118,1080,.8);await wait(640);boom(125,150,'TANN!');look('him','shock');key(262,215,1092,.9);await wait(700);
+ await line('him','Chennai thoda door hai.');
+ $('boss').innerHTML=`<g class="bug" style="transform:translate(520px,232px) scale(1.5)"><g>${king}<rect x="-13" y="4" width="26" height="19" fill="#e0ad6b" ${K}/><path d="M0 4v19" stroke="#fff" stroke-width="3"/></g></g>`;const boss=$('boss').firstChild;boss.getBoundingClientRect();boss.style.transform='translate(318px,232px) scale(1.5)';key(212,120,12,.6);await wait(900);pos.boss=[305,232];
+ await line('boss','Cockroach King Courier! Delivery in 3 se 5 working days.');
+ look('her','shock');await line('her','TUM PHIR SE?!',{big:1});
+ hold('slip');look('him','brave');key(212,120,12,.05,0);const sw=swing(318,240,'NIKAL!');await wait(540);boss.style.transform='translate(900px,-300px) rotate(900deg) scale(1.5)';await sw;
+ at('him',120,325);hold('');flip('him',1);look('him','sad');arms('him',12,-12);await wait(500);$('boss').innerHTML='';look('her','sad');key(262,215,12);
+
+ // the real hero
+ slide(1900,2300,.12,.12);await wait(180);slide(1900,2300,.3,.12);at('her',85,670);at('bhaiya',290,670);await wait(650);
+ await line('bhaiya','Arre madam! Itni tension kyu?');
+ look('her','soft');await line('her','Bhaiya, gate ki key nahi hai mere paas...');
+ look('bhaiya','brave');arms('bhaiya',14,-150);await line('bhaiya','Toh main hu na! Aap bas bata do. Aapke aane tak gate khula rakhunga.');
+ look('her','joy');look('him','beg');arms('bhaiya',14,-14);
+ $('top').textContent='Bas bhaiya ko bata do';await pick('Bhaiya, main late aaungi!');$('top').textContent='';
+ look('bhaiya','joy');arms('bhaiya',14,-155);room.classList.add('open');slide(200,900,.8,.12,'triangle');await wait(1100);
+ await line('bhaiya','Done, madam! Party karo!');
+ look('him','smile');await line('him','Bhaiya, aap hero ho. Main villain.');
+ look('bhaiya','smile');arms('bhaiya',14,-14);await line('bhaiya','Sahi bola.');
+ await line('him','Gate ka ho gaya, but...');
+ look('her','glare');await line('her','"But"?!',{big:1});
+ look('him','shock');await line('him','Koi but nahi! Galti meri thi. Full stop.');
+ look('her','smile');look('him','smile');await line('him','Next time ghar se nikalne se pehle: phone, wallet, aur Chiku ki key. Check!');
+ await line('key','Main uski pocket mein ab kabhi nahi jaungi.');
+
+ if(await pick('Virtual hug','Pehle key wapas lao')){look('her','peek');await line('her','Hug baad mein. Pehle meri key!');look('him','beg');await line('him','Ji madam. Key first, hug second.');await pick('Chalo, ab hug')}
+ look('him','love');look('her','love');$('split').style.opacity=0;key(262,215,12,.05,0);front('her');at('her',190,670);at('him',99,670);arms('him',10,-70);arms('her',95,-14);tilt('him',9);tilt('her',-7);at('bhaiya',325,670);await wait(600);room.classList.add('hug');slide(500,1000,.3,.1,'triangle');
+ look('bhaiya','sleep');arms('bhaiya',14,-14);await wait(900);
+ await line('bhaiya','Maine kuch nahi dekha, madam.');
+
+ // midnight
+ room.classList.remove('hug');at('him',90,670);at('her',205,670);tilt('him',0);tilt('her',0);look('him','joy');look('her','joy');look('bhaiya','joy');arms('him',12,-12);arms('her',14,-14);room.classList.add('night');document.body.classList.add('dark');$('top').textContent='New Year countdown!';
+ for(const n of ['3','2','1']){if(n=='1')onPick=()=>{quiet();dance.volume=1;dance.muted=muted;try{dance.currentTime=9.2}catch{}dance.play().catch(()=>{if(!tune&&ac)standIn()})};const p=pick(n);$('pick').firstChild.className='num';await p;slide(n=='1'?500:600,n=='1'?1500:640,.25,.15,'triangle')}
+ room.classList.add('ny');quake();$('top').textContent='Happy New Year, Chiku!';party(round);await wait(5200);
+ $('top').textContent='Sorry, Chiku. Happy New Year!';
+ $('note').textContent=MSG;$('note').hidden=false;
+ const again=pick('Copy for bhaiya','Watch again'),[c,w]=$('pick').children;c.onclick=()=>copy(c);
+ w.addEventListener('click',()=>{dance.pause();music()});await again;skit();
+}
+function party(id){const t0=performance.now();for(const w of ['him','her','bhaiya'])$(w).style.transition='none';
+ const X={him:85,her:200,bhaiya:325};(function step(){if(id!=round)return;
+  const t=dance.paused?(performance.now()-t0)/1000:dance.currentTime,b=(t-.338)*130.34/60,h=Math.abs(Math.sin(Math.PI*b)),s=Math.floor(b)%2?1:-1;
+  Object.entries(X).forEach(([w,x],i)=>{const d=i%2?-s:s;$(w).style.transform=`translate(${x}px,${670-h*20}px) rotate(${d*3}deg)`;arms(w,165-h*24,-165+h*24);tilt(w,d*6)});
+  requestAnimationFrame(step)})()}
+stage();
+$('open').onclick=()=>{music();$('cover').classList.add('gone');$('open').disabled=true;skit()};
+}
+</script></body></html>
