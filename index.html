@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sorry bolta hu, Chiku</title>
+<meta name="claude:search" content="A tap-through cartoon skit in Hinglish. A sorry chibi boy holds hands with an angry chibi girl named Chiku, cockroaches and lizards mistake her for the fruit, and he fights them off with a chappal. Ends with a hug and a bhangra dance to music. A playful interactive apology card.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#e4587b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{--wall:#ffb0c0;--floor:#d64d70;--ink:#3b1030;--sun:#ffd23f;--navy:#2b4590;--skin:#eeb58c}
+*{box-sizing:border-box}
+html,body{height:100%;overscroll-behavior:none}@supports(height:100dvh){body{height:100dvh}}body{position:relative;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body{margin:0;background:var(--wall);color:var(--ink);font:500 18px/1.3 "Baloo 2",system-ui,sans-serif;overflow:hidden;color-scheme:light;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+#room{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#room text{font-family:"Baloo 2",sans-serif;font-weight:800}
+[hidden]{display:none!important}
+button{font:700 18px/1.2 "Baloo 2",sans-serif;color:var(--ink);background:var(--sun);border:0;border-radius:99px;min-height:50px;padding:10px 24px;cursor:pointer;box-shadow:0 4px 0 #c78d12}
+button.alt{background:#fff;box-shadow:0 4px 0 #e3b3bf}
+button:active{transform:translateY(3px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#mute{position:absolute;top:14px;right:12px;z-index:9;width:46px;height:46px;min-height:0;padding:0;background:#fff;box-shadow:none;display:grid;place-items:center}
+#mute.off .on{display:none}#mute:not(.off) .x{display:none}
+#say{position:absolute;z-index:4;width:max-content;max-width:min(310px,calc(100vw - 28px));background:#fff;border:3.5px solid var(--ink);border-radius:26px;padding:12px 20px 11px;text-align:center;font-weight:700;font-size:21px;line-height:1.18;text-wrap:balance;animation:pop .25s cubic-bezier(.2,1.6,.4,1)}
+#say.big{font-size:34px;line-height:1.02;font-weight:800;color:#c92a55}
+#say::after,#say::before{content:"";position:absolute;left:var(--tail,50%);border:solid transparent;translate:-50% 0}
+#say::before{top:100%;border-width:17px 13px 0;border-top-color:var(--ink)}
+#say::after{top:calc(100% - 1px);border-width:12px 9px 0;border-top-color:#fff}
+#say i{font-style:normal;visibility:hidden}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+#hint{position:absolute;z-index:3;left:0;right:0;bottom:16px;text-align:center;color:#fff;font-weight:700;pointer-events:none;animation:blink 1s ease-in-out infinite alternate}
+@keyframes blink{from{opacity:.55}}
+#top{position:absolute;z-index:3;inset:16px 66px auto;text-align:center;font-weight:800;font-size:clamp(26px,4.2vh,38px);line-height:1.05;margin:0;text-wrap:balance;pointer-events:none}
+#pick{position:absolute;z-index:6;left:12px;right:12px;bottom:20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#cover{position:absolute;inset:0;z-index:8;background:#e4587b;display:grid;place-content:center;justify-items:center;gap:26px;padding:20px;transition:opacity .5s;text-align:center}
+#cover.gone{opacity:0;pointer-events:none}
+#cover button{all:unset;cursor:pointer;width:min(310px,80vw);animation:wig 1.5s ease-in-out infinite}
+#cover button:focus-visible{outline:3px solid #fff;outline-offset:8px;border-radius:8px}
+#cover svg{display:block;width:100%;overflow:visible}
+#cover p{margin:0;color:#fff;font-weight:700;font-size:20px}
+@keyframes wig{0%,60%,100%{transform:rotate(-2deg)}70%{transform:rotate(-6deg) scale(1.04)}85%{transform:rotate(4deg) scale(1.04)}}
+.who{transition:transform .42s cubic-bezier(.4,0,.3,1)}
+.arm{transition:transform .14s}
+.bob{animation:bob 1s ease-in-out infinite alternate}.run .bob{animation-duration:.13s}
+#her .bob{animation-delay:-.6s}
+@keyframes bob{from{transform:scaleY(.985)}to{transform:scaleY(1.015) translateY(-2px)}}
+.hd{transition:transform .3s}
+.lid{animation:lid 3.7s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes lid{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.shake{animation:shake .09s linear infinite alternate}
+@keyframes shake{from{transform:translateX(-1.5px)}to{transform:translateX(1.5px)}}
+.quake{animation:quake .11s linear 9 alternate}
+@keyframes quake{from{transform:translate(-5px,3px)}to{transform:translate(5px,-3px)}}
+.puff{animation:puff .9s ease-out infinite}
+@keyframes puff{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-16px)}}
+.throb{animation:throb .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes throb{to{transform:scale(1.25)}}
+.bug{cursor:pointer;transition:transform .9s cubic-bezier(.2,.6,.5,1),opacity .3s .6s}
+.bug>g{animation:jit .2s linear infinite alternate}
+@keyframes jit{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.mess{transition:transform .7s cubic-bezier(.3,-.4,.7,1),opacity .15s .6s}
+#boom{pointer-events:none}#boom.go{animation:boom .6s both}
+@keyframes boom{0%{opacity:0;scale:.3}25%{opacity:1;scale:1.15}75%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+#shine,#hugArm,#hearts{opacity:0}#shine{transition:opacity 1s}.clean #shine{opacity:1}
+.hug #hugArm,.hug #hearts{opacity:1}
+.hug #pair{animation:squish .7s ease-in-out infinite alternate;transform-origin:200px 650px}
+@keyframes squish{to{transform:scale(1.025,.975)}}
+.heart{animation:rise 2.4s ease-out infinite}
+@keyframes rise{0%{transform:translateY(0) scale(.2);opacity:0}20%{opacity:1}100%{transform:translateY(-190px) scale(1.2);opacity:0}}
+.tw{animation:tw 1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes tw{from{transform:scale(.5)}to{transform:scale(1.1)}}
+.prop{display:none}[data-p=slip] .slip,[data-p=both] .slip,[data-p=both] .slip2,[data-p=broom] .broom{display:inline}
+#ring{opacity:0;pointer-events:none}.give #ring{opacity:1}.give #her{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.bob,.lid,.shake,.quake,.puff,.throb,.bug>g,.tw,#cover button,#say,#hint,.hug #pair{animation:none}}
+.party{--wall:#ffb52e}body{transition:background-color .8s}
+.dance .who,.dance .arm,.dance .hd{transition:none}.dance .bob{animation:none}
+#dupatta,#rays,#confetti{opacity:0;transition:opacity .8s}.dance #dupatta,.dance #rays,.dance #confetti{opacity:1}
+#rays g{animation:spin 24s linear infinite;transform-origin:200px 430px}@keyframes spin{to{transform:rotate(360deg)}}
+.fall{animation:fall 5s linear infinite}@keyframes fall{from{transform:translateY(-140px) rotate(0)}to{transform:translateY(900px) rotate(500deg)}}
+#pick button.low{background:#ffffffd9;box-shadow:none;font-size:16px;min-height:44px;padding:8px 18px}
+@media(prefers-reduced-motion:reduce){#rays g,.fall{animation:none}}
+</style></head><body>
+<h1 id="top"></h1>
+<button id="mute" aria-label="Mute sound"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16.5 9q2 3 0 6M19 6.500q4 5.500 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+<div id="say" aria-live="polite" hidden></div><div id="hint" hidden>Tap to continue</div><div id="pick" hidden></div>
+<div id="cover"><button id="open" aria-label="Open the envelope for Chiku"><svg viewBox="0 0 300 200"><rect y="10" width="300" height="194" rx="12" fill="#b9355a"/><rect width="300" height="194" rx="12" fill="#fffaf0"/><path d="M6 188L126 92h48L294 188" fill="none" stroke="#f0cfc4" stroke-width="4"/><path d="M4 8Q6 2 14 2H286q8 0 10 6L150 122z" fill="#ffe0d6" stroke="#f0cfc4" stroke-width="4" stroke-linejoin="round"/><path d="M150 140q-54-34-24-54 16-6 24 10 8-16 24-10 30 20-24 54z" fill="#e23d62"/><text x="150" y="176" text-anchor="middle" style="font:800 28px 'Baloo 2',sans-serif" fill="#3b1030">For Chiku</text></svg></button><p>Tap to open</p></div>
+
+<svg id="room" viewBox="0 0 400 720">
+<g id="world">
+ <g id="rays"><g></g></g>
+ <path d="M-3000 520H3400V3000H-3000z" fill="var(--floor)"/>
+ <path d="M-3000 508H3400v14H-3000z" fill="#fff3ee"/>
+ <!-- window -->
+ <rect x="246" y="168" width="126" height="150" rx="8" fill="#fff3ee"/><rect x="255" y="177" width="108" height="132" fill="#3a3f86"/>
+ <circle cx="330" cy="212" r="17" fill="#ffe9a8"/><circle cx="322" cy="207" r="15" fill="#3a3f86"/>
+ <path d="M309 177v132M255 243h108" stroke="#fff3ee" stroke-width="6"/>
+ <path d="M236 158h146M240 160q22 80-4 172h24q10-90 2-172zM378 160q-22 80 4 172h-24q-10-90-2-172z" fill="#e8587c" stroke="#e8587c" stroke-width="4" stroke-linejoin="round"/>
+ <!-- frame -->
+ <rect x="42" y="190" width="82" height="96" rx="4" fill="var(--sun)"/><rect x="51" y="199" width="64" height="78" fill="#fffaf0"/><path d="M83 256q-46-30-18-44 12-4 18 8 6-12 18-8 28 14-18 44z" fill="#e23d62"/>
+ <!-- bed -->
+ <path d="M-190 380h20v150h-20z" fill="#7b2d4b"/><path d="M-180 440H20q22 0 22 24v50H-180z" fill="#fff3ee"/><path d="M-120 440H20q22 0 22 24v34H-120z" fill="#5a78d1"/><rect x="-172" y="418" width="62" height="28" rx="12" fill="#fffaf0"/><path d="M30 510h12v26H30z" fill="#7b2d4b"/>
+ <ellipse cx="200" cy="625" rx="215" ry="72" fill="#f27a96"/><ellipse cx="200" cy="625" rx="180" ry="57" fill="none" stroke="#ffc2ce" stroke-width="5" stroke-dasharray="14 10"/>
+ <!-- basket -->
+ <g transform="translate(362 545)"><path d="M-32-52h64l-8 62h-48z" fill="#f0bd62"/><path d="M-30-34h60M-28-16h56M-14-52l4 62M14-52l-4 62" stroke="#c78d36" stroke-width="3"/><rect x="-37" y="-59" width="74" height="12" rx="6" fill="#ffd98f"/></g>
+
+ <g id="shine"><path d="M-60 148q80 34 160 0t160 0 160 0" fill="none" stroke="#7b2d4b" stroke-width="2.500"/><g id="lights"></g><g id="stars"></g></g>
+ <g id="messes"></g><g id="boss"></g><g id="bugs"></g>
+ <g id="pair"><g id="him" class="who"></g><g id="her" class="who"></g>
+  <g id="hugArm" stroke-linecap="round" fill="none"><path d="M176 570Q222 594 268 576" stroke="#3b1030" stroke-width="27"/><path d="M176 570Q222 594 260 580" stroke="#fffaf0" stroke-width="20"/><circle cx="273" cy="574" r="12" fill="var(--skin)" stroke="#3b1030" stroke-width="3.500"/></g></g>
+ <g id="hearts"></g><g id="confetti"></g>
+ <g id="boomAt"><g id="boom" opacity="0"><path d="M0-46l14 20 26-14-4 27 34 5-28 16 14 24-31-7-12 24-15-23-27 13 3-27-36-6 30-14-14-25 30 9z" fill="var(--sun)" stroke="var(--ink)" stroke-width="3" transform="scale(1.35)"/><text id="word" y="11" text-anchor="middle" fill="#c92a55" font-size="27"></text></g></g>
+</g></svg>
+<audio id="dance" src="dance.mp3" preload="auto"></audio>
+<script>
+{
+/* SOUND SLOTS. Put these files beside this page and they play by themselves.
+   Until then the song is a small stand-in tune and voices are little cartoon blips. */
+const SONG='song.mp3';
+const VOICE={sorry:'voice-sorry.mp3',shouted:'voice-shouted.mp3',peeche:'voice-peeche.mp3',protect:'voice-protect.mp3'};
+
+const $=i=>document.getElementById(i), wait=ms=>new Promise(r=>setTimeout(r,ms)), S=1.15;
+const room=$('room');
+
+// ---------- sound
+const load=src=>{const a=new Audio(src);a.preload='auto';a.ok=true;a.onerror=()=>a.ok=false;return a};
+const song=load(SONG);song.loop=true;song.volume=.55;
+const dance=$('dance');
+const voices=Object.fromEntries(Object.entries(VOICE).map(([k,v])=>[k,load(v)]));
+let ac,out,tune,muted=false,talking;
+function note(f,t,d=.5,type='triangle',v=.09){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d)}
+function standIn(){if(tune)return;const m=[523,0,659,784,0,659,587,0,494,0,587,698,0,587,523,0],b=[262,220,196,262];let i=0;
+ tune=setInterval(()=>{if(document.hidden)return;if(m[i%16])note(m[i%16],ac.currentTime,.7);if(i%4==0)note(b[i/4%4],ac.currentTime,1.2,'sine');i++},270)}
+function music(){try{ac=ac||new AudioContext();if(!out){out=ac.createGain();out.connect(ac.destination);out.gain.value=muted?0:1}ac.resume()}catch{return}
+ song.play().catch(standIn)}
+const quiet=()=>{clearInterval(tune);tune=null;song.pause()};
+function slide(a,b,d,v=.18,type='square'){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d+.03);o.connect(g).connect(out);o.start(t);o.stop(t+d+.04)}
+const PITCH={him:210,her:430,bug:760,boss:85};
+function speak(who,v){if(talking){talking.pause();talking=null}
+ const a=voices[v];if(a&&a.ok){a.muted=muted;a.currentTime=0;song.volume=.2;a.onended=()=>song.volume=.55;talking=a;a.play().catch(()=>{});return true}
+ song.volume=.55;return false}
+$('mute').onclick=()=>{muted=!muted;song.muted=dance.muted=muted;if(talking)talking.muted=muted;if(out)out.gain.value=muted?0:1;$('mute').classList.toggle('off',muted);$('mute').setAttribute('aria-label',muted?'Turn sound on':'Mute sound')};
+
+// ---------- the two of you
+const K='stroke="#3b1030" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round"', D='#3b1030';
+const two=f=>f(-1)+f(1);
+const EYES={
+ open:()=>two(s=>`<g class="lid"><ellipse cx="${s*22}" cy="-128" rx="9.500" ry="12.500" fill="${D}"/><circle cx="${s*22+3}" cy="-133" r="4" fill="#fff"/><circle cx="${s*22-3}" cy="-122" r="2" fill="#fff"/></g>`),
+ wide:()=>two(s=>`<circle cx="${s*22}" cy="-129" r="13" fill="#fff" stroke="${D}" stroke-width="3"/><circle cx="${s*22}" cy="-128" r="4" fill="${D}"/>`),
+ happy:()=>two(s=>`<path d="M${s*22-10}-124q10-14 20 0" fill="none" ${K} style="stroke-width:4.500"/>`),
+ shut:()=>two(s=>`<path d="M${s*22-10}-131q10 11 20 0" fill="none" ${K} style="stroke-width:4.500"/>`),
+ side:()=>two(s=>`<path d="M${s*22-11}-131h22q0 15-11 15t-11-15z" fill="#fff"/><path d="M${s*22-9}-130h12q0 11-6 11t-6-11z" fill="${D}"/><path d="M${s*22-12}-131h24" ${K} style="stroke-width:4.500"/>`),
+ spark:()=>two(s=>`<circle cx="${s*22}" cy="-128" r="13" fill="${D}"/><circle cx="${s*22+4}" cy="-133" r="5.500" fill="#fff"/><circle cx="${s*22-5}" cy="-122" r="3.500" fill="#fff"/>`)};
+const BROW={none:'',angry:two(s=>`<path d="M${s*35}-152L${s*13}-143" ${K} style="stroke-width:5"/>`),sorry:two(s=>`<path d="M${s*34}-144L${s*15}-151" ${K} style="stroke-width:4.500"/>`)};
+const mouth=c=>({pout:`<path d="M-8-99q8-9 16 0" fill="none" ${K} style="stroke:${c}"/>`,smile:`<path d="M-9-104q9 10 18 0" fill="none" ${K} style="stroke:${c}"/>`,tiny:`<path d="M-7-101q3.500-5 7 0t7 0" fill="none" ${K} style="stroke:${c}"/>`,
+ yell:`<path d="M-14-107Q0-114 14-107 13-90 0-90T-14-107z" fill="#a51f43" ${K}/><path d="M-7-94q7-5 14 0-7 5-14 0z" fill="#ff8fa3"/>`,grin:`<path d="M-13-106h26q-2 14-13 14t-13-14z" fill="#fff" ${K}/>`});
+// name: [eyes, brows, mouth, extra, head turn]
+const FACE={sad:['open','sorry','tiny','sweat',4],beg:['spark','sorry','pout','sweat',5],smile:['open','none','smile','',0],brave:['open','angry','grin','',0],shock:['wide','sorry','yell','sweat',0],love:['happy','none','smile','blush',0],
+ angry:['shut','angry','pout','steam',9],peek:['side','angry','pout','',-4],soft:['open','none','tiny','blush',-5],scared:['wide','sorry','yell','',-3],joy:['happy','none','grin','blush',0],glare:['open','angry','pout','steam',-4]};
+const EXTRA={'':'',sweat:`<path class="puff" d="M47-160q-9 13 0 16 9-3 0-16z" fill="#5cc4f2" stroke="#fff" stroke-width="2"/>`,blush:'',
+ steam:`<g class="throb"><path d="M34-176q8 2 8-7M50-183q0 8 8 8M58-167q-8 0-8 7M42-160q0-8-8-8" fill="none" stroke="#d4183f" stroke-width="5" stroke-linecap="round"/></g><g class="puff" fill="#fff"><circle cx="-62" cy="-158" r="7"/><circle cx="-70" cy="-167" r="5"/></g>`};
+const legs=(c,sock,shoe)=>two(s=>`<g class="lg"><path d="M${s*13}-34V-8" stroke="${D}" stroke-width="23"/><path d="M${s*13}-34V-8" stroke="${c}" stroke-width="16"/><path d="M${s*13-13} 0q-1-14 13-14t13 14z" fill="${shoe}" ${K}/></g>`);
+const boots=two(s=>`<g class="lg"><path d="M${s*13}-46V-20" stroke="${D}" stroke-width="21"/><path d="M${s*13}-46V-20" stroke="#f3c19c" stroke-width="14"/><path d="M${s*13-10}-27h20V-13q${s>0?5:0} 3 ${s>0?5:0} 13H${s*13-(s>0?10:15)}q0-10 ${s>0?0:5}-13z" fill="#1a1720" ${K}/><path d="M${s*13-6}-21h12M${s*13-4}-15h8" stroke="#8a8398" stroke-width="2.500" stroke-linecap="round"/></g>`);
+const arm=(id,c,props='')=>`<g class="arm" id="${id}">${props}<path d="M0 0V31" stroke="${D}" stroke-width="22" stroke-linecap="round"/><circle cy="41" r="9.500" fill="var(--skin)" ${K}/><path d="M0 0V31" stroke="${c}" stroke-width="15" stroke-linecap="round"/></g>`;
+const slipper=c=>`<path d="M-13 44q-3 44 6 57 9 9 17-1 8-26 2-56-12-13-25 0z" fill="${c}" ${K}/><path d="M-10 78L0 60l11 18" fill="none" stroke="var(--sun)" stroke-width="7" stroke-linecap="round"/>`;
+const broom=`<path d="M0 10V84" stroke="${D}" stroke-width="12" stroke-linecap="round"/><path d="M0 10V84" stroke="#b06d2c" stroke-width="6"/><path d="M-9 80H9l16 34h-50z" fill="var(--sun)" ${K}/><path d="M-7 96l-5 15M0 96v15M7 96l5 15" stroke="#c78d12" stroke-width="3"/>`;
+$('him').innerHTML=`<g transform="scale(${S})"><ellipse rx="42" ry="8" fill="${D}" opacity=".25"/><g class="bob"><g class="bd">${legs('#3a3348','#fff','#fffaf0')}
+ ${arm('hl','#fffaf0',`<g class="prop slip2">${slipper('#ff8fa3')}</g>`)}
+ <path d="M-29-88q29-10 58 0l5 56q-34 9-68 0z" fill="var(--navy)" ${K}/><path d="M-10-92h20l-3 62h-14z" fill="#2a2433"/><path d="M-33-37q33 9 66 0v7q-33 9-66 0z" fill="#fff"/><path d="M-33-34q33 9 66 0" fill="none" stroke="#e23d62" stroke-width="2.500"/><path d="M21-54q-12-8-5-12 3-1 5 2 2-3 5-2 7 4-5 12z" fill="#e23d62" stroke="#fff" stroke-width="1.500"/>
+ ${arm('hr','#fffaf0',`<g class="prop slip">${slipper('#39a9dc')}</g><g class="prop broom">${broom}</g>`)}</g>
+ <g class="hd"><circle cx="-56" cy="-124" r="10" fill="var(--skin)" ${K}/><circle cx="56" cy="-124" r="10" fill="var(--skin)" ${K}/>
+ <ellipse cy="-138" rx="56" ry="51" fill="var(--skin)" ${K}/>
+ <path d="M-55-134q4 12 14 16 8 7 20 3 10-6 21-5 11-1 21 5 12 4 20-3 10-4 14-16 4 48-55 48t-55-48z" fill="#4a3030" ${K}/>
+ <ellipse cx="-38" cy="-113" rx="8" ry="5" fill="#f58b86" opacity=".75"/><ellipse cx="38" cy="-113" rx="8" ry="5" fill="#f58b86" opacity=".75"/>
+ <g class="fc"></g>
+ <path d="M-58-130q-14-26 0-42-2-20 18-24 10-17 30-10 16-12 32 2 20-1 24 18 18 12 8 34 0 14-6 22-6-12-6-24-10 2-18-8-6 10-20 6-8 8-20 2-8 8-20 4-14 0-14 20z" fill="#2a1d28" ${K}/><path d="M-30-186q12-12 24-6M10-190q12-4 18 6" fill="none" stroke="#6a5068" stroke-width="4" stroke-linecap="round"/>
+ <g class="prop slip"><path d="M-57-160q57-16 114 0v11q-57-15-114 0z" fill="#e23d62" ${K}/><path d="M55-155q16-14 28-4-12 2-14 7 10 4 10 14-16-4-24-17z" fill="#e23d62" ${K}/></g>
+ <g class="prop broom"><path d="M-60-152q0-52 60-54 60 2 60 54-60-20-120 0z" fill="var(--sun)" ${K}/><path d="M-28-176h.1M0-190h.1M28-176h.1M-4-170h.1" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g><g class="ex"></g>
+ </g></g></g>`;
+$('her').innerHTML=`<g transform="scale(${S*.96})"><ellipse rx="42" ry="8" fill="${D}" opacity=".25"/><g id="ring"><ellipse class="throb" cy="-100" rx="82" ry="118" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="16 12"/></g><g class="bob"><g class="hd"><path d="M-60-140q-6 60-16 84 20 14 38 4h76q18 10 38-4-10-24-16-84-2-52-60-52t-60 52z" fill="#3a2230" ${K}/></g>
+ <g class="bd">${boots}${arm('gl','#46404f')}
+ <path d="M-20-90h40l19 45q-39 12-78 0z" fill="#26222e" ${K}/><path d="M-11-89q11 13 22 0" fill="#f3c19c" ${K}/><path d="M-24-67q24 7 48 0" fill="none" stroke="#5b5468" stroke-width="5"/><rect x="-5" y="-69" width="10" height="9" rx="2" fill="none" stroke="#e9e4ee" stroke-width="2.500"/><path d="M-13-57l-5 13M13-57l5 13M0-56v16" stroke="#5b5468" stroke-width="2.500" stroke-linecap="round"/><path id="dupatta" d="M-22-90L-8-91 42-40 32-29z" fill="#e23d62" ${K}/>${arm('gr','#46404f')}</g>
+ <g class="hd"><ellipse cy="-138" rx="54" ry="50" fill="#f3c19c" ${K}/>
+ <ellipse class="ck" cx="-37" cy="-112" rx="10" ry="6" fill="#f5727f" opacity=".7"/><ellipse class="ck" cx="37" cy="-112" rx="10" ry="6" fill="#f5727f" opacity=".7"/>
+ <g class="fc"></g>
+ <path d="M-56-126q-10-66 56-68 66 2 56 68-8-10-10-24-24 0-34-20-14 22-58 20-2 14-10 24z" fill="#3a2230" ${K}/><path d="M-32-176q12-10 26-10" fill="none" stroke="#7d5468" stroke-width="4" stroke-linecap="round"/>
+ <g class="ex"></g>
+ </g></g></g>`;
+const pos={him:[130,650],her:[270,650],bug:[60,560],boss:[95,560]};
+const at=(w,x,y)=>{pos[w]=[x,y];$(w).style.transform=`translate(${x}px,${y}px)`};
+const look=(w,f)=>{const [e,b,m,x,dx]=FACE[f];$(w).querySelector('.fc').innerHTML=`<g transform="translate(${dx} 0)">${EYES[e]()}${BROW[b]}${w=='him'?`<g fill="#ffffff30" stroke="#1c1822" stroke-width="4"><rect x="-41" y="-145" width="36" height="31" rx="11"/><rect x="5" y="-145" width="36" height="31" rx="11"/><path d="M-5-132q5-4 10 0" fill="none"/></g>`:''}${mouth(w=='him'?'#ffd9c7':D)[m]}</g>`;$(w).querySelector('.ex').innerHTML=EXTRA[x];
+ $(w).querySelector('.bob').classList.toggle('shk',f=='scared')};
+const tilt=(w,d)=>$(w).querySelectorAll('.hd').forEach(h=>h.style.transform=`rotate(${d}deg)`);
+$('him').querySelectorAll('.hd').forEach(h=>h.style.transformOrigin='0 -90px');$('her').querySelectorAll('.hd').forEach(h=>h.style.transformOrigin='0 -90px');
+const arms=(w,l,r)=>{const [a,b]=w=='him'?['hl','hr']:['gl','gr'];$(a).style.transform=`translate(-27px,-79px) rotate(${l}deg)`;$(b).style.transform=`translate(27px,-79px) rotate(${r}deg)`};
+const flip=(w,d)=>$(w).querySelector('.bd').setAttribute('transform',`scale(${d} 1)`);
+const front=w=>$('pair').insertBefore($(w),$('hugArm'));
+const hold=p=>$('him').dataset.p=p;
+
+// ---------- bugs and mess
+const eyes=(y)=>[-1,1].map(s=>`<circle cx="${s*7}" cy="${y}" r="6.500" fill="#fff" stroke="${D}" stroke-width="2"/><circle cx="${s*7+1}" cy="${y+1}" r="2.800" fill="${D}"/>`).join('');
+const roach=`<path d="M-12-6l-14-8M-13 4h-16M-11 13l-14 9M12-6l14-8M13 4h16M11 13l14 9M-4-24q-6-18-18-18M4-24q6-18 18-18" ${K} fill="none"/><ellipse cy="4" rx="16" ry="23" fill="#b05a28" ${K}/><path d="M0-10V25" stroke="${D}" stroke-width="2.500"/><ellipse cy="-17" rx="14" ry="11" fill="#7d3a1c" ${K}/>${eyes(-20)}<path d="M-4-10q4 4 8 0" fill="none" stroke="#fff" stroke-width="2"/>`;
+const lizard=`<path d="M0 18q-4 24 12 30t10 20" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M0 18q-4 24 12 30t10 20" stroke="#83c352" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-8-8l-17-9-3-8M8-8l17-9 3-8M-7 14l-17 8-2 9M7 14l17 8 2 9" stroke="${D}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cy="4" rx="13" ry="24" fill="#83c352" ${K}/><ellipse cy="-25" rx="17" ry="14" fill="#83c352" ${K}/><path d="M-6-19q6 6 12 0" stroke="${D}" stroke-width="2.500" fill="none"/><path d="M0-16v7l3 4" stroke="#e23d62" stroke-width="3" fill="none"/>${eyes(-31)}`;
+const king=roach+`<path d="M-13-28l-3-17 9 7 7-11 7 11 9-7-3 17z" fill="var(--sun)" ${K}/><path d="M-12-29l9 4M12-29l-9 4" ${K}/>`;
+const BUGS=[[52,600,roach],[40,400,lizard],[128,668,roach],[60,500,roach],[118,430,lizard],[45,672,roach]];
+const sock='<path d="M-10-20H8V2l16 9q6 12-8 12Q-10 18-10 6z" fill="#5a78d1"/><path d="M-10-20H8v7h-18z" fill="#fff"/>',
+ shirt='<path d="M-14-20l-20 10 6 16 9-4v22h38V2l9 4 6-16-20-10q-14 10-28 0z" fill="#ffd23f"/>',
+ paper='<path d="M-14-6L-4-15l14 2 6 12-7 13-15 2-12-9z" fill="#fffaf0"/><path d="M-10-4l10 4 8-8M0 0l-3 10" stroke="#d9c6bd" stroke-width="2" fill="none"/>',
+ cup='<path d="M-12-16h24l-4 32H-8z" fill="#fff"/><path d="M-11-6h22l-1 9H-10z" fill="#e23d62"/>',
+ chips='<path d="M-16-20l5 4 5-4 6 4 6-4 5 4 5-4v40l-5-4-5 4-6-4-6 4-5-4-5 4z" fill="#ff8a1f"/><circle r="9" fill="#ffe08a"/>';
+
+const MESS=[[36,640,sock],[92,565,paper],[190,600,shirt],[292,694,chips],[232,565,cup],[345,662,sock],[318,560,paper]];
+const put=(host,list,cls)=>{host.innerHTML=list.map(([x,y,s],i)=>`<g class="${cls}" data-i="${i}" style="transform:translate(${x}px,${y}px) rotate(${(i*47)%50-25}deg)"><circle r="36" fill="transparent"/><g>${s}</g></g>`).join('');return [...host.children]};
+$('lights').innerHTML=[-30,20,65,130,180,225,290,340,385].map((x,i)=>`<circle class="tw" style="animation-delay:${i*.13}s" cx="${x}" cy="${[160,166,160,142,132,139,160,165,158][i]}" r="8" fill="${['#ffd23f','#fffaf0','#5cc4f2'][i%3]}"/>`).join('');
+$('stars').innerHTML=[[30,340],[205,330],[60,560],[340,680],[70,690],[215,230]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><path class="tw" style="animation-delay:${i*.2}s" d="M0-16q2 14 16 16-14 2-16 16-2-14-16-16 14-2 16-16z" fill="#fffaf0"/></g>`).join('');
+$('hearts').innerHTML=[120,160,200,240,285].map((x,i)=>`<g transform="translate(${x} ${450-i%2*20})"><path class="heart" style="animation-delay:${i*.45}s" d="M0 14q-34-22-15-34 10-4 15 7 5-11 15-7 19 12-15 34z" fill="#e23d62" stroke="#fff" stroke-width="3"/></g>`).join('');
+function boom(x,y,w){$('boomAt').setAttribute('transform',`translate(${Math.max(85,Math.min(315,x))} ${y-35})`);$('word').textContent=w;const b=$('boom');b.classList.remove('go');b.getBoundingClientRect();b.classList.add('go');slide(320,50,.13)}
+function quake(){const w=$('world');w.classList.remove('quake');w.getBoundingClientRect();w.classList.add('quake');slide(70,38,.9,.3,'sawtooth')}
+
+// ---------- talking. Tap once to finish a line, again for the next.
+let tap=null,run=0;
+document.addEventListener('click',e=>{if(!e.target.closest('button')&&tap)tap()});
+document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&!e.target.closest('button')&&tap){e.preventDefault();tap()}});
+function place(who){const b=$('say'),m=room.getScreenCTM(),[x,y]=pos[who],head=who=='him'||who=='her'?245:who=='boss'?185:62;
+ const px=x*m.a+m.e,py=(y-head)*m.d+m.f,w=b.offsetWidth,l=Math.max(12,Math.min(innerWidth-w-12,px-w/2));
+ b.style.left=l+'px';b.style.top=Math.max(12,py-b.offsetHeight-14)+'px';b.style.setProperty('--tail',Math.max(34,Math.min(w-34,px-l))+'px')}
+let last;addEventListener('resize',()=>last&&!$('say').hidden&&place(last));
+function show(who,text,{big,voice}={}){const b=$('say');b.hidden=true;b.className=big?'big':'';b.textContent='';const on=document.createElement('span'),off=document.createElement('i');off.textContent=text;b.append(on,off);b.getBoundingClientRect();b.hidden=false;last=who;place(who);
+ const real=speak(who,voice);let n=0,t=setInterval(()=>{n++;on.textContent=text.slice(0,n);off.textContent=text.slice(n);if(!real&&ac&&n%3==1&&/\w/.test(text[n-1]))note((PITCH[who])*(1+Math.random()*.35),ac.currentTime,.09,who=='boss'?'sawtooth':'square',.045);if(n>=text.length)clearInterval(t)},32);
+ return{done:()=>n>=text.length,finish(){clearInterval(t);n=text.length;on.textContent=text;off.textContent=''}}}
+const hush=()=>{$('say').hidden=true;$('hint').hidden=true};
+const line=(who,text,o)=>new Promise(r=>{const s=show(who,text,o);$('hint').hidden=false;tap=()=>{if(!s.done())return s.finish();tap=null;hush();r()}});
+let onPick=null;
+const pick=(...opts)=>new Promise(r=>{$('pick').innerHTML='';opts.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;if(i)b.className='alt';b.onclick=()=>{$('pick').hidden=true;if(onPick){onPick();onPick=null}r(i)};$('pick').append(b)});$('pick').hidden=false});
+
+// ---------- the bhangra. Steps follow the recording itself: 130.34 beats a minute, first beat at 0.338 s.
+const BPM=130.34, FIRST=.338, END=49.6;
+$('rays').firstChild.innerHTML=Array.from({length:12},(_,i)=>`<path d="M200 430L70-1500H330z" fill="#ffd76a" transform="rotate(${i*30} 200 430)"/>`).join('');
+$('confetti').innerHTML=Array.from({length:22},(_,i)=>`<g transform="translate(${(i*83)%440-20} 0)"><path class="fall" style="animation-delay:${-i*.61}s;animation-duration:${4+i%4}s" d="M-6-4h12v8h-12z" fill="${['#e23d62','#fff','#5cc4f2','#ffe45c'][i%4]}" stroke="${D}" stroke-width="1.5"/></g>`).join('');
+const drummer=`<g class="bug" style="transform:translate(200px,505px) scale(1.7);transition:none"><g style="animation:none">${king}<path d="M-19 0q19-7 38 0v18q-19 7-38 0z" fill="#e23d62" ${K}/><path d="M-19 0l9 19 9-21 9 21 11-19" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="-19" cy="9" rx="5" ry="10" fill="#fffaf0" ${K}/><ellipse cx="19" cy="9" rx="5" ry="10" fill="#fffaf0" ${K}/><path class="stick" d="M-34-8L-21 6" ${K}/><path class="stick" d="M34-8L21 6" ${K}/></g></g>`;
+const legsUp=(w,l,r)=>$(w).querySelectorAll('.lg').forEach((g,i)=>{const k=i?r:l;g.setAttribute('transform',`translate(0 ${-13*k}) rotate(${(i?-1:1)*22*k} ${i?13:-13} -34)`)});
+function bhangra(){return new Promise(done=>{
+ const t0=performance.now();let skip=false,mood='';
+ room.classList.add('dance');document.body.classList.add('party');flip('him',1);flip('her',1);hold('');
+ $('boss').innerHTML='<g id="box"><path d="M140 418H260L268 540H132z" fill="#5a78d1" stroke="#3b1030" stroke-width="4"/><path d="M134 410h132v16H134z" fill="#fffaf0" stroke="#3b1030" stroke-width="4"/></g>'+drummer;$('bugs').innerHTML=[[30,400],[372,400]].map(([x,y])=>`<g class="bug" data-x="${x}" data-y="${y}" style="transition:none"><g style="animation:none">${lizard}</g></g>`).join('');
+ const king_=$('boss').lastChild,liz=[...$('bugs').children],sticks=$('boss').querySelectorAll('.stick');
+ $('pick').innerHTML='<button class="low">End the dance</button>';$('pick').hidden=false;$('pick').firstChild.onclick=()=>skip=true;
+ const set=(w,x,y,turn,sx=1)=>$(w).style.transform=`translate(${x}px,${650-y}px) rotate(${turn}deg) scale(${sx},1)`;
+ const feel=(name,f,top)=>{if(mood==name)return;mood=name;look('him',f);look('her',f);$('top').textContent=top};
+ (function step(){
+  const real=!dance.error&&(dance.currentTime>0||!dance.paused);if(!real&&!tune&&ac&&performance.now()-t0>1500)standIn();
+  const t=real?dance.currentTime:(performance.now()-t0)/1000;
+  if(skip||t>=END||dance.ended)return finish();
+  const b=(t-FIRST)*BPM/60,n=Math.floor(b),f=b-n,hop=Math.abs(Math.sin(Math.PI*b)),sway=Math.sin(Math.PI*b/2),side=n%2?1:-1,bar=Math.floor(b/8)%4;
+  let hx=125,gx=275;
+  if(t<9){                                                   // quiet start: hold hands and sway
+   feel('sway','love','Chiku, dance?');set('him',130+sway*7,hop*3,sway*4);set('her',270+sway*7,hop*3,sway*4);
+   arms('him',14,-80+sway*8);arms('her',80+sway*8,-14);tilt('him',sway*6);tilt('her',sway*6);legsUp('him',0,0);legsUp('her',0,0)
+  }else if(t>26&&t<27.2){                                    // the break in the song: freeze
+   feel('freeze','shock','...');set('him',hx,0,-6);set('her',gx,0,6);arms('him',60,-150);arms('her',150,-60);tilt('him',0);tilt('her',0);legsUp('him',0,1);legsUp('her',1,0)
+  }else{
+   feel(t<26?'one':t<38?'two':'three','joy',t<26?'Balle balle!':t<38?'Shava shava!':'Chak de phatte!');
+   const big=t<14?9:t<38?20:30,L=n%2?1:0,R=1-L;
+   if(bar==0){                                               // both arms up, pumping
+    const p=hop*24;set('him',hx,hop*big,side*3);set('her',gx,hop*big,-side*3);arms('him',165-p,-165+p);arms('her',165-p,-165+p);tilt('him',side*7);tilt('her',-side*7);legsUp('him',L*hop,R*hop);legsUp('her',R*hop,L*hop)
+   }else if(bar==1){                                         // one hand up, one on the hip, change every two beats
+    const up=Math.floor(b/2)%2,w=hop*20,a=up?[150+w,-35]:[35,-150-w];set('him',hx+(up?-10:10),hop*big*.7,up?-7:7);set('her',gx+(up?-10:10),hop*big*.7,up?-7:7);arms('him',...a);arms('her',...a);tilt('him',up?-8:8);tilt('her',up?-8:8);legsUp('him',up?hop:0,up?0:hop);legsUp('her',up?hop:0,up?0:hop)
+   }else if(bar==2){                                         // swap places and swap back
+    const q=b%8,e=v=>v*v*(3-2*v),k=q<3?e(q/3):q<4?1:q<7?1-e((q-4)/3):0,sx=Math.cos(2*Math.PI*k)||.05;
+    hx=125+150*k;gx=275-150*k;front(Math.floor(q/4)?'her':'him');set('him',hx,hop*big*.6,0,Math.abs(sx)<.5?(sx<0?-.5:.5):sx);set('her',gx,hop*big*.6,0,Math.abs(sx)<.5?(sx<0?-.5:.5):sx);arms('him',120,-120);arms('her',120,-120);tilt('him',0);tilt('her',0);legsUp('him',L*hop,R*hop);legsUp('her',L*hop,R*hop)
+   }else{                                                    // arms out, shoulders going
+    const c=side*(8+hop*14);set('him',hx+8,hop*5,side*5);set('her',gx-8,hop*5,-side*5);arms('him',95+c,-95+c);arms('her',95-c,-95-c);tilt('him',-side*8);tilt('her',side*8);legsUp('him',L*hop,R*hop);legsUp('her',R*hop,L*hop)
+   }}
+  const kIn=Math.max(0,Math.min(1,(t-12)/1.5)),lIn=Math.max(0,Math.min(1,(t-18)/1.5));   // the guests come back, politely
+  king_.style.transform=`translate(200px,${368-hop*8}px) rotate(${sway*5}deg) scale(${1.7*kIn})`;
+  $('box').setAttribute('transform',`translate(0 ${(1-kIn)*1500})`);
+  sticks[0].setAttribute('transform',`rotate(${n%2?-hop*28:0} -34 -8)`);sticks[1].setAttribute('transform',`rotate(${n%2?0:hop*28} 34 -8)`);
+  liz.forEach((l,i)=>{const s=i?1:-1;l.style.transform=`translate(${+l.dataset.x+s*(1-lIn)*900}px,${+l.dataset.y-hop*12}px) rotate(${sway*22*s}deg)`});
+  requestAnimationFrame(step)})();
+ function finish(){$('pick').hidden=true;legsUp('him',0,0);legsUp('her',0,0);room.classList.remove('dance');
+  if(!dance.paused){let v=1;const x=setInterval(()=>{v-=.1;if(v<=0){clearInterval(x);dance.pause()}else dance.volume=v},120)}done()}
+})}
+function hug(){flip('him',1);front('her');look('her','love');look('him','love');arms('him',10,-70);arms('her',95,-14);at('her',256,650);at('him',146,650);tilt('him',9);tilt('her',-7)}
+
+// ---------- the skit
+let mess;
+function stage(){room.setAttribute('class','');document.body.classList.remove('party');legsUp('him',0,0);legsUp('her',0,0);$('top').textContent='';$('bugs').innerHTML='';$('boss').innerHTML='';hush();$('pick').hidden=true;front('her');mess=put($('messes'),MESS,'mess');hold('');
+ at('him',130,650);at('her',270,650);flip('him',1);flip('her',1);tilt('him',3);tilt('her',6);arms('him',12,-80);arms('her',80,-14);look('him','sad');look('her','angry')}
+async function swing(x,y,w){const d=x<240?-1:1;$('him').classList.add('run');flip('him',d);arms('him',30,-160);at('him',x-d*95,y+30);await wait(430);arms('him',$('him').dataset.p=='both'?-20:30,-45);await wait(110);boom(x,y,w);await wait(330);$('him').classList.remove('run');arms('him',30,-140)}
+const fly=(b,x,y,s=1)=>{b.style.transform=`translate(${x-380}px,${y-420}px) rotate(-900deg) scale(${s})`;b.style.opacity=0;b.style.pointerEvents='none'};
+
+async function skit(){
+ stage();await wait(500);
+ await line('him','Chiku...');
+ await line('her','Hmph. Baat mat karo.');
+ look('him','beg');await line('him','Sorry bolta hu',{big:1,voice:'sorry'});
+ look('her','soft');tilt('her',-3);await line('her','Toh bol na.');
+ await line('him','I shouted at you. That was not okay.',{voice:'shouted'});
+ look('her','peek');tilt('her',4);await line('her','Kya bola? Louder.');
+ look('him','smile');await line('him','Nahi. Ab no shouting.');
+ look('her','soft');tilt('her',-3);await line('her','Hmm. Good answer.');
+ quake();look('him','shock');look('her','scared');await wait(900);
+ await line('her','Ye awaaz kaisi?');
+
+ let bugs=put($('bugs'),BUGS.map(([x,y,s])=>[x-260,y-(s==lizard?120:0),s]),'bug');$('bugs').getBoundingClientRect();
+ front('him');at('him',205,650);at('her',322,632);tilt('her',0);arms('her',150,-150);arms('him',20,-20);
+ bugs.forEach((b,i)=>{b.style.transitionDelay=i*.12+'s';b.style.transform=`translate(${BUGS[i][0]}px,${BUGS[i][1]}px) rotate(${i%2?14:-10}deg)`});
+ for(let i=0;i<8;i++)setTimeout(()=>slide(900,500,.05,.06),i*110);
+ await wait(1500);bugs.forEach(b=>b.style.transitionDelay='0s');
+ pos.bug=[60,500];await line('bug','Kisi ne CHIKU bola? Humein chiku bahut pasand hai!');
+ pos.bug=[118,425];await line('bug','Aaj dinner mein fresh Chiku!');
+ await line('him','Arre woh FRUIT wala chiku!');
+ await line('her','CHHIPKALIIII!',{big:1});
+ look('him','brave');hold('slip');arms('him',30,-140);tilt('him',0);
+ await line('him','Chiku, peeche raho. Main hu na.',{voice:'peeche'});
+
+ $('top').textContent='Tap them before they eat Chiku!';
+ const queue=[],left=new Set(bugs),words=['PHAT!','NIKAL!','HATT!','DHISH!','CHAL!','BYE!'],shouts=['Ek gaya!','Uske paas moustache hai!','Left! LEFT!','Eww eww eww!','Ek aur, ek aur!','Sab gaye?'];
+ bugs.forEach(b=>b.onclick=()=>{if(left.has(b)&&!queue.includes(b))queue.push(b)});
+ for(let n=0;left.size;n++){
+  for(let t=0;t<(n?22:40)&&!queue.length;t++)await wait(100);
+  const b=queue.shift()||[...left][0];left.delete(b);const [x,y]=BUGS[b.dataset.i];
+  hush();const s=swing(x,y,words[n]);await wait(540);fly(b,x,y);await s;show('her',shouts[n]);
+  if(y<500){at('him',215,650);await wait(250)}
+ }
+ $('top').textContent='';at('him',235,650);await wait(1300);hush();
+
+ quake();$('boss').innerHTML=`<g class="bug" style="transform:translate(-160px,600px) scale(3)"><circle r="34" fill="transparent"/><g>${king}</g></g>`;
+ const boss=$('boss').firstChild;boss.getBoundingClientRect();boss.style.transform='translate(92px,600px) scale(3)';look('him','shock');await wait(1100);pos.boss=[92,600];
+ await line('boss','BAS! Main hu Cockroach King. Chiku meri hai.');
+ look('him','brave');await line('him','Chiku kisi ki dinner nahi hai!');
+ $('top').textContent='Tap the king!';
+ for(let h=0;h<3;h++){await new Promise(r=>{const t=setTimeout(r,4500);boss.onclick=()=>{clearTimeout(t);r()}});boss.onclick=null;await swing(105,600,['PHAT!','DHAD!','DHISH!'][h]);at('him',240,650)}
+ $('top').textContent='';await line('boss','Hehe. Gudgudi ho rahi hai.');
+ look('him','shock');look('her','glare');arms('her',20,-20);await line('her','Ek chappal se nahi hoga. Meri bhi lo!');
+ $('top').textContent='Tap Chiku to pass her chappal';room.classList.add('give');
+ await new Promise(r=>{const t=setTimeout(go,7000);function go(){clearTimeout(t);$('her').onclick=null;r()}$('her').onclick=go});
+ room.classList.remove('give');$('top').textContent='';hold('both');look('him','brave');arms('him',140,-140);slide(300,1200,.4,.12,'triangle');await line('him','DOUBLE CHAPPAL ATTACK!',{big:1});
+ const s=swing(100,590,'DHADAAM!');await wait(540);quake();fly(boss,92,600,3);await s;
+ at('him',130,650);at('her',272,650);flip('him',1);hold('');look('him','smile');look('her','soft');arms('him',12,-20);arms('her',20,-14);await wait(700);$('boss').innerHTML='';$('bugs').innerHTML='';
+
+ look('her','peek');await line('her','Aur ye room kaun saaf karega?');
+ look('him','sad');await line('him','...main.');
+ hold('broom');look('him','smile');$('him').classList.add('run');
+ for(const [i,m] of mess.entries()){at('him',Math.max(30,MESS[i][0]-40),650);for(let k=0;k<2;k++){arms('him',25,k%2?10:-35);await wait(130)}m.style.transform='translate(362px,500px) rotate(400deg) scale(.4)';m.style.opacity=0;slide(500,900,.08,.05,'triangle')}
+ $('him').classList.remove('run');room.classList.add('clean');hold('');at('him',130,650);at('her',270,650);arms('him',12,-80);arms('her',80,-14);look('her','soft');await wait(900);
+
+ look('him','smile');await line('him','Chiku, I will protect you. Cockroach, lizard, sab se.',{voice:'protect'});
+ look('him','beg');await line('him','Aur mere gusse se bhi. Next time I will talk, not shout.');
+ if(await pick('Hug him','Still a little angry')){
+  look('her','angry');tilt('her',6);await line('her','Abhi bhi thoda gussa hu.');
+  look('him','smile');hold('slip');flip('him',-1);arms('him',12,-140);arms('her',14,-14);
+  await line('him','Okay. Take your time. Main yahin hu, chappal ke saath.');
+  $('top').textContent='On guard duty for Chiku';await pick('Okay, hug him now');$('top').textContent='';
+ }
+ hold('');hug();await wait(400);room.classList.add('hug');slide(500,1000,.3,.1,'triangle');await wait(1500);
+ await line('her','Pagal.');
+ await line('him','Sorry, Chiku.');
+ room.classList.remove('hug');at('him',130,650);at('her',270,650);tilt('him',0);tilt('her',0);arms('him',12,-80);arms('her',80,-14);look('him','smile');look('her','soft');
+ show('him','Ab... bhangra?');dance.volume=1;try{dance.currentTime=0}catch{}
+ onPick=()=>{quiet();dance.muted=muted;dance.play().catch(()=>{})};await pick('Chalo, bhangra!');hush();
+ await bhangra();
+ $('top').textContent='';hug();await wait(400);room.classList.add('hug');await wait(900);
+ $('top').textContent='Sorry bolta hu, Chiku';await wait(1500);
+ onPick=()=>{dance.pause();music()};await pick('Watch again');skit();
+}
+stage();
+$('open').onclick=()=>{music();$('cover').classList.add('gone');$('open').disabled=true;skit()};
+}
+</script></body></html>
